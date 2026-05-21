@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koran Bandung - Meja Kopi & Politik</title>
+    <style>
+        /* Desain Dasar & Tekstur Kerutan Kertas Koran */
+        body {
+            background-color: #d8ceb9; /* Warna meja/background luar yang lebih gelap */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+            color: #1a1a1a;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 10px;
+            text-shadow: 0px 0px 0.3px rgba(0,0,0,0.4); /* Efek tinta sedikit meresap/luntur */
+        }
+
+        /* Container Utama Koran */
+        .newspaper-main {
+            max-width: 1000px;
+            margin: 40px auto;
+            border: 1px solid #a39b88;
+            border-radius: 2px 3px 2px 4px / 3px 2px 4px 2px; /* Tepi potongan kertas sedikit tidak rata */
+            padding: 40px;
+            background-color: #f5edd6; /* Warna khas kertas usang */
+            background-image: 
+                linear-gradient(to right, transparent 49.5%, rgba(0,0,0,0.1) 50%, rgba(255,255,255,0.6) 50.5%, transparent 51%), /* Lipatan Tengah Vertikal */
+                linear-gradient(to bottom, transparent 32%, rgba(0,0,0,0.06) 33%, rgba(255,255,255,0.4) 33.5%, transparent 35%), /* Lipatan Horizontal 1 */
+                linear-gradient(115deg, transparent 40%, rgba(0,0,0,0.04) 41%, rgba(255,255,255,0.2) 41.5%, transparent 42%), /* Kusut Diagonal */
+                linear-gradient(-60deg, transparent 65%, rgba(0,0,0,0.05) 66%, rgba(255,255,255,0.2) 66.5%, transparent 68%), /* Kusut Diagonal 2 */
+                radial-gradient(circle at center, transparent 50%, rgba(100, 80, 50, 0.15) 100%), /* Efek kusam/vignette di pinggir kertas */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23paper)' opacity='1'/%3E%3C/svg%3E"); /* Noise serat kertas tebal */
+            box-shadow: 
+                -3px 3px 6px rgba(0,0,0,0.1),
+                -10px 12px 25px rgba(0,0,0,0.2), /* Bayangan tebal jauh jatuh di meja */
+                inset 0 0 80px rgba(120, 100, 70, 0.15); /* Bayangan dalam kertas kusam */
+            transform: rotate(-0.5deg); /* Kesan miring diletakkan di atas meja */
+        }
+
+        /* Kepala Koran (Masthead) */
+        header {
+            text-align: center;
+            border-bottom: 5px double #111;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 65px;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #111;
+            border-bottom: 1px solid #111;
+            padding: 4px 0;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Judul Utama */
+        .headline {
+            text-align: center;
+            font-size: 38px;
+            font-weight: bold;
+            line-height: 1.15;
+            margin: 15px 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        /* Baris Penulis */
+        .byline {
+            text-align: center;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* ================= TATA LETAK VISUAL KORAN UTAMA ================= */
+        
+        /* Bagian Atas: Grid Spesial untuk mengunci Foto Portrait agar Realistis */
+        .news-top-layout {
+            display: block; /* Diubah agar teks bisa membungkus (wrap) ke bawah gambar */
+            border-bottom: 1px solid #999;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .news-top-layout::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* Kotak Foto Portrait Ala Koran Cetak */
+        .photo-portrait-box {
+            float: left; /* Membuat kotak foto mengambang di kiri */
+            width: 60%; /* Lebar gambar 60% dari layar */
+            margin-right: 25px;
+            margin-bottom: 15px;
+        }
+
+        .photo-portrait-box img {
+            width: 100%;
+            height: auto;
+            max-height: 550px; /* Menjaga agar portrait tidak terlalu memanjang ke bawah */
+            object-fit: cover;
+            border: 1px solid #111;
+            filter: grayscale(100%) sepia(20%) contrast(130%) brightness(90%); /* Efek cetak tinta hitam-putih koran usang */
+        }
+
+        .caption {
+            font-size: 12.5px;
+            font-style: italic;
+            line-height: 1.4;
+            margin-top: 8px;
+            color: #222;
+            text-align: justify;
+        }
+
+        /* Kolom Teks Pendamping di Sebelah Foto */
+        .text-aside-photo {
+            text-align: justify;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        /* Huruf besar di awal berita (Drop Cap) */
+        .text-aside-photo p:first-child::first-letter {
+            font-size: 60px;
+            float: left;
+            margin-right: 8px;
+            line-height: 0.85;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .dateline {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Bagian Bawah: Mengalir Menjadi 3 Kolom Koran Murni */
+        .news-bottom-columns {
+            columns: 3;
+            column-gap: 30px;
+            column-rule: 1px solid #aaa;
+            text-align: justify;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .news-bottom-columns p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-indent: 20px; /* Paragraf baru menjorok ke dalam khas koran */
+        }
+
+        /* Pengkondisian Responsif untuk Handphone */
+        @media (max-width: 768px) {
+            .photo-portrait-box {
+                float: none; /* Mematikan efek melingkar di layar HP */
+                width: 100%;
+                margin-right: 0;
+            }
+            .news-bottom-columns {
+                columns: 1;
+            }
+            header h1 {
+                font-size: 38px;
+            }
+            .headline {
+                font-size: 26px;
+            }
+            .news-bottom-columns p {
+                text-indent: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="newspaper-main">
+    
+    <!-- Bagian Kepala Berita (Header) -->
+    <header>
+        <h1>Koran Bandung</h1>
+        <div class="meta-bar">
+            <div>Edisi Khusus Kuliner & Politik</div>
+            <div>Kamis, 21 Mei 2026</div>
+            <div>Halaman Utama</div>
+        </div>
+    </header>
+
+    <!-- Judul Berita Utama Koran -->
+    <div class="headline">
+        Dari Meja Kopi di Bandung: Diskusi Politik, BUMN, dan Masa Depan Anak Muda Bersama Gok Sidabutar
+    </div>
+    
+    <!-- Nama Penulis Sesuai Request -->
+    <div class="byline">Oleh: Greedy Kesan 57</div>
+
+    <!-- ================= BLOK ATAS KORAN ================= -->
+    <div class="news-top-layout">
+        
+        <!-- Sisi Kiri: Tempat Foto Portrait Berdiri Gagah & Proporsional -->
+        <div class="photo-portrait-box">
+            <img src="21-05.jpeg" alt="Diskusi Bersama Gok Sidabutar">
+            <div class="caption">
+                <strong>RUANG GAGASAN DI BANDUNG —</strong> Suasana diskusi hangat yang dipimpin oleh Gok Sidabutar bersama para mahasiswa di kawasan Kota Bandung, membahas mengenai realitas birokrasi, sistem institusi besar nasional, serta arah taktis generasi muda dalam menghadapi persaingan dunia kerja dan bisnis usai lulus kuliah. (Foto: Dok. Istimewa)
+            </div>
+        </div>
+
+        <!-- Sisi Kanan Foto: Teks Paragraf Awal Mengalir Rapi ke Bawah -->
+        <div class="text-aside-photo">
+            <p><span class="dateline">Bandung —</span> Suasana siang di kawasan Kota Bandung terasa berbeda ketika lima mahasiswa muda berkumpul dalam sebuah diskusi panjang bersama Gok Sidabutar di <strong>Couvee Coffee</strong>, dekat lingkungan kampus Universitas Islam Bandung. Pertemuan yang dimulai sejak pukul 12 siang itu berkembang bukan sekadar obrolan santai, melainkan menjadi ruang pertukaran gagasan mengenai politik Indonesia, institusi BUMN, hingga arah kehidupan setelah lulus kuliah.</p>
+            
+            <p>Hadir dalam diskusi tersebut Pino, Greg, Ogy, Gon, dan Abdilah — lima adik tingkat yang mendengarkan langsung pandangan serta pengalaman Gok Sidabutar mengenai realita dunia kerja dan bisnis di Indonesia.</p>
+            
+            <p>Topik pembahasan bergerak dari dinamika politik nasional menuju bagaimana pengaruh politik turut bermain dalam berbagai institusi strategis negara, khususnya Badan Usaha Milik Negara (BUMN). Dalam pandangannya, BUMN bukan hanya perusahaan negara yang bergerak mencari keuntungan, tetapi juga menjadi ruang pertemuan antara kepentingan ekonomi, birokrasi, dan arah kebijakan politik nasional.</p>
+            
+            <p>Isu mengenai gas Pertamina turut menjadi sorotan dalam perbincangan tersebut. Menurut Gok Sidabutar, sektor energi merupakan salah satu sektor yang paling menggambarkan rumitnya hubungan antara kebutuhan masyarakat, kepentingan bisnis, dan kebijakan pemerintah.</p>
+            
+            <hr style="border: 0; border-top: 1px solid #999; margin: 20px 0 10px 0;">
+            <p style="text-align: center; margin-bottom: 0;"><strong>“Kalau bicara energi, itu bukan lagi soal jual beli biasa. Ada stabilitas negara, kepentingan publik, bahkan pengaruh politik yang ikut bermain,”</strong> ujarnya dalam diskusi yang berlangsung berjam-jam itu.</p>
+        </div>
+        
+    </div>
+
+    <!-- ================= BLOK BAWAH KORAN ================= -->
+    <!-- Sisa Teks Berita Mengalir Penuh ke dalam Format 3 Kolom Khas Koran Cetak -->
+    <div class="news-bottom-columns">
+        
+        <p>Namun pembahasan yang paling membekas justru datang ketika Gok Sidabutar berbicara mengenai masa depan generasi muda setelah lulus kuliah. Ia menilai banyak anak muda terlalu cepat ingin terjun ke dunia bisnis tanpa terlebih dahulu memahami bagaimana sistem besar bekerja.</p>
+        
+        <p>Kepada Pino, Greg, Ogy, Gon, dan Abdilah, ia menyampaikan sebuah pandangan yang cukup tajam: mengenal institusi lebih dahulu sering kali menjadi jalan terbaik sebelum membangun usaha sendiri.</p>
+        
+        <p>Menurutnya, pengalaman berada di lingkungan korporasi atau institusi besar mampu memberikan pelajaran yang tidak ditemukan di bangku kuliah. Mulai dari memahami struktur organisasi, pola pengambilan keputusan, manajemen konflik, hingga membaca arah kekuasaan di balik sebuah kebijakan.</p>
+        
+        <p>“Dunia bisnis itu lebih enak dijalani kalau kita sudah paham sistemnya dulu. Masuk institusi bukan berarti kalah. Kadang justru itu tempat belajar paling mahal,” ungkapnya.</p>
+        
+        <p>Pernyataan tersebut memunculkan refleksi mendalam di antara para peserta diskusi. Di tengah tren anak muda yang berlomba membangun startup atau usaha digital sejak dini, pandangan itu menjadi sudut pandang alternatif: bahwa pengalaman di institusi dapat menjadi fondasi sebelum seseorang benar-benar mandiri dalam bisnis.</p>
+        
+        <p>Diskusi di meja kopi itu akhirnya berkembang menjadi pembicaraan mengenai realitas Indonesia secara lebih luas — tentang bagaimana politik memengaruhi ekonomi, bagaimana BUMN bergerak di antara idealisme dan kepentingan negara, serta bagaimana generasi muda harus mempersiapkan diri menghadapi dunia nyata.</p>
+        
+        <p>Di tengah riuh Kota Bandung dan lalu-lalang mahasiswa di sekitar kawasan kampus, pertemuan sederhana sejak siang itu berubah menjadi sebuah ruang belajar yang menggambarkan satu hal penting: bahwa memahami sistem sering kali lebih berharga daripada sekadar mengejar hasil cepat.</p>
+        
+    </div>
+
+</div>
+
+</body>
+</html>
